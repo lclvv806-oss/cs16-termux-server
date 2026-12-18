@@ -7,3 +7,5 @@ files-*.txt
 dd.zip
 menu.conf
 server.pid
+playit.pid
+playitd.log

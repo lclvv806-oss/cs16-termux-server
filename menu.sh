@@ -35,6 +35,7 @@ draw() {
   echo "  5) Сменить карту"
   echo "  6) Настроить server.cfg"
   echo "  7) Консоль сервера"
+  echo "  8) Интернет-туннель (играют все)"
   echo "  0) Выход"
   echo
   printf "Выбор: "
@@ -103,6 +104,7 @@ while true; do
     5) do_map; wait_after=1; ;;
     6) do_cfg; ;;
     7) echo "Выход в консоль. Ctrl+C вернёт в Termux."; exec bash "$ROOT/start.sh" "$MAP" "$PORT"; ;;
+    8) bash "$ROOT/tunnel.sh"; ;;
     0) echo "Пока. Сервер продолжает работать, если был запущен."; break; ;;
     *) echo "Нажми 1-7 или 0."; wait_after=1; ;;
   esac
