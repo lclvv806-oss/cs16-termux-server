@@ -341,6 +341,19 @@ bash menu.sh
 
 После смены карты выполните перезапуск сервера.
 
+### Ошибка `fatal: destination path 'cs16-server' already exists`
+
+Значит, папка с таким названием уже есть (например, от прежней попытки). Переименуйте её и повторите клонирование:
+
+```sh
+cd ~
+mv cs16-server cs16-server-old
+git clone https://github.com/lclvv806-oss/cs16-termux-server.git cs16-server
+cd cs16-server
+```
+
+После успешной установки старую папку можно удалить: `rm -rf ~/cs16-server-old`.
+
 ### Ошибка "Bad system call" при `pkg install`
 
 Посмотрите, где вы вводите команды. Если это виртуальный Android (Virtual Master / VM), пакеты Termux там не устанавливаются — выйдите из виртуалки и откройте обычное приложение Termux на телефоне.
