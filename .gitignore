@@ -4,3 +4,5 @@ tools/
 *.log
 files-*.txt
 dd.zip
+menu.conf
+server.pid
