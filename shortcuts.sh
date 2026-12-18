@@ -9,11 +9,12 @@ for s in menu start start-bg stop install tunnel; do
   chmod +x "$HOME_DIR/$s.sh"
 done
 
-# Одна команда: cs16 / menu (и tunnel для туннеля)
+# Одни команды из любого места
 for c in cs16 menu; do
   printf '#!/data/data/com.termux/files/usr/bin/bash\nexec bash "%s/menu.sh" "$@"\n' "$ROOT" > "$PREFIX/bin/$c"
 done
 printf '#!/data/data/com.termux/files/usr/bin/bash\nexec bash "%s/tunnel.sh" "$@"\n' "$ROOT" > "$PREFIX/bin/tunnel"
-chmod +x "$PREFIX/bin/cs16" "$PREFIX/bin/menu" "$PREFIX/bin/tunnel"
+printf '#!/data/data/com.termux/files/usr/bin/bash\nexec bash "%s/admin.sh" "$@"\n' "$ROOT" > "$PREFIX/bin/admin"
+chmod +x "$PREFIX/bin/cs16" "$PREFIX/bin/menu" "$PREFIX/bin/tunnel" "$PREFIX/bin/admin"
 
-echo "Готово. Теперь просто: cs16   (или menu, tunnel для интернета)"
+echo "Готово. Команды: cs16, tunnel, admin"
