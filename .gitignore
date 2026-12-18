@@ -1,5 +1,6 @@
 base/
 server/
+server
 tools/
 *.log
 files-*.txt
