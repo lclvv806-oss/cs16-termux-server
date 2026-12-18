@@ -1,0 +1,6 @@
+base/
+server/
+tools/
+*.log
+files-*.txt
+dd.zip
