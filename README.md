@@ -341,6 +341,31 @@ bash menu.sh
 
 После смены карты выполните перезапуск сервера.
 
+### Ошибка "Bad system call" при `pkg install`
+
+Посмотрите, где вы вводите команды. Если это виртуальный Android (Virtual Master / VM), пакеты Termux там не устанавливаются — выйдите из виртуалки и откройте обычное приложение Termux на телефоне.
+
+Проверить окружение можно командой:
+
+```sh
+echo $PREFIX
+```
+
+Правильный ответ: `/data/data/com.termux/files/usr`.
+
+Если в обычном Termux ошибка остаётся, смените зеркало:
+
+```sh
+termux-change-repo
+```
+
+Выберите `Single mirror` → `Main repository` → `packages-cf.termux.dev` (или официальное зеркало Termux), затем снова выполните:
+
+```sh
+pkg update -y
+pkg install -y git
+```
+
 ---
 
 ## 10. Игра через интернет
